@@ -1,6 +1,8 @@
 ## Description
 Create a basic scene with Vulkan, rendering a triangle. Pretty much follows the [Vulkan Tutorial](https://vulkan-tutorial.com/Overview), with my own class divisions to organize the code a bit.
 
+[Colored Triangle](https://imgur.com/a/uCFLJoI)
+
 ## Steps 
 ### Vulkan Setup - see [Renderer class](https://github.com/matt-aquino/Vulkan-Renderer/blob/master/src/Renderer.cpp)
 1. Initialize Vulkan and SDL. Create the window, Vulkan instance, and render surface. 
