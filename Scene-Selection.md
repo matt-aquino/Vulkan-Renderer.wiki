@@ -1,6 +1,6 @@
 Here you can choose a specific scene, as well as see a brief description about how each scene is set up.
 
-## Hello World Triangle
+## [Hello World Triangle](https://github.com/matt-aquino/Vulkan-Renderer/wiki/Hello-World-Triangle)
 ### The basic Vulkan tutorial scene everyone starts with. Runs through the process of picking a GPU and creating a Vulkan instance.
 
 ## Modeled Object
