@@ -6,7 +6,7 @@ Create a basic scene with Vulkan, rendering a triangle. Pretty much follows the 
 1. Initialize Vulkan and SDL. Create the window, Vulkan instance, and render surface. 
 2. Set up the devices. Choose a physical device that best fits your application's needs and create the interface (logical device). Since I designed this for my computer, which only has one GPU, I just choose that one. But you can follow the Vulkan Tutorial in implementing a solution to finding a suitable GPU.
 3. Create the swap chain and swap chain images.
-4. Set up the scenes. The renderer holds a vector of VulkanScenes, which I can add to/remove from if I wish to cycle through different scenes. 
+4. Set up the scenes. The renderer holds a vector of [VulkanScenes](https://github.com/matt-aquino/Vulkan-Renderer/blob/master/src/VulkanScene.cpp), which I can add to/remove from if I wish to cycle through different scenes. 
 5. Run the scenes you wish to see.
 
 ### Triangle Scene
