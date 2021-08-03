@@ -1,6 +1,6 @@
 ### Description
 Use Vulkan's Compute Pipeline to run calculations on a buffer of particles, and the Graphics Pipeline to render them to the screen
-![Particles](https://imgur.com/a/9XJSmIb)
+[Particles Updating](https://imgur.com/a/9XJSmIb)
 
 ### Steps
 1. Create a storage buffer and fill it with whatever particle data you want. I've elected to use the following:
