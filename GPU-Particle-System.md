@@ -5,17 +5,13 @@ Use Vulkan's Compute Pipeline to run calculations on a buffer of particles, and 
 ### Steps
 1. Create a storage buffer and fill it with whatever particle data you want. I've elected to use the following:
 
-`struct Particle
+```struct Particle
 {
-
    glm::vec3 position;
-
    glm::vec3 velocity;
-
    glm::vec3 color;
-
 };
-`
+```
 
 Since I want to use this as a vertex buffer, and read from it when recreating the swap chain, I set it up with TRANSFER_SRC_BIT, TRANSFER_DST_BIT, VERTEX_BUFFER_BIT, and STORAGE_BUFFER_BIT usages, along with the HOST_VISIBLE memory property. You can opt out of using TRANSFER_SRC and HOST_VISIBLE if you don't want to read back from it on the CPU and strictly keep it on the GPU.
 
