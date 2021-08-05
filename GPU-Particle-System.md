@@ -20,7 +20,7 @@ Since I want to use this as a vertex buffer, and read from it when recreating th
 
 3. Create your pipelines. The compute pipeline is pretty much the same as setting up the graphics pipeline, in that we need to create a shader module to bind the compute shader, and bind your descriptor set layouts (and push constants if you wish to use them). In the graphics pipeline, we can set up vertex attributes for position and colors the same as any other vertex buffer. For the input assembly, we use point list topology.
 
-4. Decide your synchronization. When we run the scene, we need to make sure that the compute shader waits for all vertex shader invocations to finish before writing to the storage buffer, and make sure that the vertex shader waits for the compute shader to finish writing to the buffer before using it. There are two ways to accomplish this: [pipeline barriers and subpass dependencies](https://github.com/KhronosGroup/Vulkan-Docs/wiki/Synchronization-Examples#compute-to-graphics-dependencies). I've opted to use subpass dependencies, although admittedly, I'm not sure if this is the most effective way to do this.
+4. Decide your synchronization. When we run the scene, we need to make sure that the compute shader waits for all vertex shader invocations to finish before writing to the storage buffer, and make sure that the vertex shader waits for the compute shader to finish writing to the buffer before using it. There are three ways to accomplish this: [pipeline barriers, events, and subpass dependencies](https://github.com/KhronosGroup/Vulkan-Docs/wiki/Synchronization-Examples). I've opted to use subpass dependencies, although admittedly, I'm not sure if this is the most effective way to do this.
 
 ```
 // vertex shader waits on compute shader
