@@ -5,7 +5,8 @@ Use Vulkan's Compute Pipeline to run calculations on a buffer of particles, and 
 ### Steps
 1. Create a storage buffer and fill it with whatever particle data you want. I've elected to use the following:
 
-```struct Particle
+```
+struct Particle
 {
    glm::vec3 position;
    glm::vec3 velocity;
@@ -21,13 +22,15 @@ Since I want to use this as a vertex buffer, and read from it when recreating th
 
 4. Decide your synchronization. When we run the scene, we need to make sure that the compute shader waits for all vertex shader invocations to finish before writing to the storage buffer, and make sure that the vertex shader waits for the compute shader to finish writing to the buffer before using it. There are two ways to accomplish this: [pipeline barriers and subpass dependencies](https://github.com/KhronosGroup/Vulkan-Docs/wiki/Synchronization-Examples#compute-to-graphics-dependencies). I've opted to use subpass dependencies, so when creating the render pass, I need to make sure I create a subpass dependency that waits for the compute shader to finish writing before reading it in the vertex shader.
 
-`VkSubpassDependency computeDependency{};
- computeDependency.srcSubpass = VK_SUBPASS_EXTERNAL;
- computeDependency.dstSubpass = 0;
- computeDependency.srcStageMask = VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT;
- computeDependency.srcAccessMask = VK_ACCESS_SHADER_WRITE_BIT;
- computeDependency.dstStageMask = VK_PIPELINE_STAGE_VERTEX_INPUT_BIT;
- computeDependency.dstAccessMask = VK_ACCESS_MEMORY_READ_BIT;` 
+```
+VkSubpassDependency computeDependency{};
+computeDependency.srcSubpass = VK_SUBPASS_EXTERNAL;
+computeDependency.dstSubpass = 0;
+computeDependency.srcStageMask = VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT;
+computeDependency.srcAccessMask = VK_ACCESS_SHADER_WRITE_BIT;
+computeDependency.dstStageMask = VK_PIPELINE_STAGE_VERTEX_INPUT_BIT;
+computeDependency.dstAccessMask = VK_ACCESS_MEMORY_READ_BIT;
+``` 
 
 5. Record command buffers. Decide on a work group size and dispatch your compute shader. Begin the render pass and make sure to bind the storage buffer with vkCmdBindVertexBuffers(...), then draw your particles. If you use pipeline barriers, you'll need to make sure that you use vkCmdPipelineBarrier(...) to wait for the vertex shader, then another vkCmdPipelineBarrier(...) to wait for the compute shader. 
 
