@@ -7,9 +7,13 @@ Use Vulkan's Compute Pipeline to run calculations on a buffer of particles, and 
 
 `struct Particle
 {
+
    glm::vec3 position;
+
    glm::vec3 velocity;
+
    glm::vec3 color;
+
 };
 `
 
