@@ -20,16 +20,26 @@ Since I want to use this as a vertex buffer, and read from it when recreating th
 
 3. Create your pipelines. The compute pipeline is pretty much the same as setting up the graphics pipeline, in that we need to create a shader module to bind the compute shader, and bind your descriptor set layouts (and push constants if you wish to use them). In the graphics pipeline, we can set up vertex attributes for position and colors the same as any other vertex buffer. For the input assembly, we use point list topology.
 
-4. Decide your synchronization. When we run the scene, we need to make sure that the compute shader waits for all vertex shader invocations to finish before writing to the storage buffer, and make sure that the vertex shader waits for the compute shader to finish writing to the buffer before using it. There are two ways to accomplish this: [pipeline barriers and subpass dependencies](https://github.com/KhronosGroup/Vulkan-Docs/wiki/Synchronization-Examples#compute-to-graphics-dependencies). I've opted to use subpass dependencies, so when creating the render pass, I need to make sure I create a subpass dependency that waits for the compute shader to finish writing before reading it in the vertex shader.
+4. Decide your synchronization. When we run the scene, we need to make sure that the compute shader waits for all vertex shader invocations to finish before writing to the storage buffer, and make sure that the vertex shader waits for the compute shader to finish writing to the buffer before using it. There are two ways to accomplish this: [pipeline barriers and subpass dependencies](https://github.com/KhronosGroup/Vulkan-Docs/wiki/Synchronization-Examples#compute-to-graphics-dependencies). I've opted to use subpass dependencies, although admittedly, I'm not sure if this is the most effective way to do this.
 
 ```
-VkSubpassDependency computeDependency{};
-computeDependency.srcSubpass = VK_SUBPASS_EXTERNAL;
-computeDependency.dstSubpass = 0;
-computeDependency.srcStageMask = VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT;
-computeDependency.srcAccessMask = VK_ACCESS_SHADER_WRITE_BIT;
-computeDependency.dstStageMask = VK_PIPELINE_STAGE_VERTEX_INPUT_BIT;
-computeDependency.dstAccessMask = VK_ACCESS_MEMORY_READ_BIT;
+// vertex shader waits on compute shader
+VkSubpassDependency computeFinishedDependency{};
+computeFinishedDependency.srcSubpass = VK_SUBPASS_EXTERNAL;
+computeFinishedDependency.dstSubpass = 0;
+computeFinishedDependency.srcStageMask = VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT;
+computeFinishedDependency.srcAccessMask = VK_ACCESS_SHADER_WRITE_BIT;
+computeFinishedDependency.dstStageMask = VK_PIPELINE_STAGE_VERTEX_INPUT_BIT;
+computeFinishedDependency.dstAccessMask = VK_ACCESS_MEMORY_READ_BIT;
+
+// compute shader waits on vertex shader
+VkSubpassDependency vertexFinishedDependency{};
+vertexFinishedDependency.srcSubpass = 0;
+vertexFinishedDependency.dstSubpass = VK_SUBPASS_EXTERNAL;
+vertexFinishedDependency.srcStageMask = VK_PIPELINE_STAGE_VERTEX_SHADER_BIT;
+vertexFinishedDependency.srcAccessMask = VK_ACCESS_SHADER_READ_BIT;
+vertexFinishedDependency.dstStageMask = VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT;
+vertexFinishedDependency.dstAccessMask = VK_ACCESS_MEMORY_WRITE_BIT;
 ``` 
 
 5. Record command buffers. Decide on a work group size and dispatch your compute shader. Begin the render pass and make sure to bind the storage buffer with vkCmdBindVertexBuffers(...), then draw your particles. If you use pipeline barriers, you'll need to make sure that you use vkCmdPipelineBarrier(...) to wait for the vertex shader, then another vkCmdPipelineBarrier(...) to wait for the compute shader. 
