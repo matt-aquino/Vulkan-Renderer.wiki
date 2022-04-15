@@ -59,7 +59,7 @@ void main()
 pixel = (2.0 * pixel - resolution) / resolution.y;
 pixel.y *= -1.0; // flip the y coord
 ```
-Other than that, that's about it! You can perform the calculation however you like, and use whatever coloring scheme works for you. Check the [fragment shader](https://github.com/matt-aquino/Vulkan-Renderer/VulkanRenderer/shaders/Mandelbrot/mandelbrot.frag) to see what I do. I spent A LOT OF TIME messing around with different values and formulas to perfect the zoom, but a lot of the math still eludes me, so I left the functions I've come across in there for my own reference and knowledge. As a result, my shader isn't calculating the distance properly, and I'm simply scaling the pixel coordinate, which results in a very pixelated image the more I zoom. But I'm still very pleased with the result!
+Other than that, that's about it! You can perform the calculation however you like, and use whatever coloring scheme works for you. Check the [fragment shader](https://github.com/matt-aquino/Vulkan-Renderer/blob/master/VulkanRenderer/shaders/Mandelbrot/mandelbrot.frag) to see what I do. I spent A LOT OF TIME messing around with different values and formulas to perfect the zoom, but a lot of the math still eludes me, so I left the functions I've come across in there for my own reference and knowledge. As a result, my shader isn't calculating the distance properly, and I'm simply scaling the pixel coordinate, which results in a very pixelated image the more I zoom. But I'm still very pleased with the result!
 
 
 ![mandelbrot_zoom](https://user-images.githubusercontent.com/78773594/163540620-b3a289b9-e636-4cbb-bc7c-339a650be040.gif)
