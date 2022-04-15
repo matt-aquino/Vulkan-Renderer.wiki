@@ -54,7 +54,7 @@ void main()
 }
 ```
 
-2. In the fragment shader, you __should__ make sure that you flip the y-coord of the pixel you're looking at. Since Vulkan renders top-down, instead of bottom-up, you'll be looking at the image upside down. But since it's a fractal, it all looks the same, flipped or not. 
+2. In the fragment shader, you should make sure that you **flip the y-coord of the pixel you're looking at**. Since Vulkan renders top-down, instead of bottom-up, you'll be looking at the image upside down. But since it's a fractal, it all looks the same, flipped or not, so whether this is important to you is up to you. 
 ```
 pixel = (2.0 * pixel - resolution) / resolution.y;
 pixel.y *= -1.0; // flip the y coord
