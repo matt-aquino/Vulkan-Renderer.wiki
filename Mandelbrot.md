@@ -41,8 +41,8 @@ struct UBO
 ```
 Push Constants get stored in the command buffer, so rather than having to frequently update the command buffer when changing values, I just opted to only store the window dimensions in the push constants, and use a small UBO for the rest. Since the command buffers get remade **ONLY** when the window size changes (so the swap chain gets recreated), this is perfect for my purposes.
 
-3. When you record your command buffers, your draw command is going to be ```vkCmdDraw(commandBuffer, 3, 1, 0, 0);```
-Even though we aren't __technically__ providing vertices to the vertex shader, we can still draw a triangle. We use ```gl_VertexIndex``` and some bit shifting to determine their UV coordinates.
+3. When you record your command buffers, your draw command is going to be `vkCmdDraw(commandBuffer, 3, 1, 0, 0);`
+Even though we aren't __technically__ providing vertices to the vertex shader, we can still draw a triangle. We use `gl_VertexIndex` and some bit shifting to determine their UV coordinates.
 
 ### Steps - Shaders
 1. In the vertex shader, we want to make sure we map the correct UV coordinates for the fragment shader.
