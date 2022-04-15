@@ -8,3 +8,6 @@ Here you can choose a specific scene, as well as see a brief description about h
 
 ## [GPU Particle System](https://github.com/matt-aquino/Vulkan-Renderer/wiki/GPU-Particle-System)
 ### Uses a compute pipeline in Vulkan to load a storage buffer into GPU memory and execute calculations on it using a compute shader.
+
+## [Mandelbrot](https://github.com/matt-aquino/Vulkan-Renderer/wiki/Mandelbrot)
+### Calculates the Mandelbrot set in a fragment shader and outputs to a fullscreen quad.
