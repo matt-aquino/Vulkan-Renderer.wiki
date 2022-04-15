@@ -54,12 +54,15 @@ void main()
 }
 ```
 
-2. In the fragment shader, you __should__ make sure that you flip the y-coord of the pixel you're looking at. Since Vulkan renders top-down, instead of bottom-up, you'll be looking at the image upside down. But since it's a fractal, it all looks the same, flipped or not.
+2. In the fragment shader, you __should__ make sure that you flip the y-coord of the pixel you're looking at. Since Vulkan renders top-down, instead of bottom-up, you'll be looking at the image upside down. But since it's a fractal, it all looks the same, flipped or not. 
 ```
 pixel = (2.0 * pixel - resolution) / resolution.y;
 pixel.y *= -1.0; // flip the y coord
 ```
 Other than that, that's about it! You can perform the calculation however you like, and use whatever coloring scheme works for you. Check the [fragment shader](https://github.com/matt-aquino/Vulkan-Renderer/VulkanRenderer/shaders/Mandelbrot/mandelbrot.frag) to see what I do. I spent A LOT OF TIME messing around with different values and formulas to perfect the zoom, but a lot of the math still eludes me, so I left the functions I've come across in there for my own reference and knowledge. As a result, my shader isn't calculating the distance properly, and I'm simply scaling the pixel coordinate, which results in a very pixelated image the more I zoom. But I'm still very pleased with the result!
 
-![mandelbrot](https://user-images.githubusercontent.com/78773594/163537525-8272fef4-23b5-4327-8456-7005c4f68722.png)
+
+
+https://user-images.githubusercontent.com/78773594/163540227-77c47464-b06d-4e36-a5fa-c2723853d96f.mp4
+
 
