@@ -1,6 +1,5 @@
 ### Description
 Calculate the Mandelbrot set in a fragment shader and output to a fullscreen quad.
-// upload image here
 
 I followed Sascha Willem's guide on fullscreen quad rendering, which you can find [here.](https://www.saschawillems.de/blog/2016/08/13/vulkan-tutorial-on-rendering-a-fullscreen-quad-without-buffers/) 
 He talks about the benefit of rendering a single triangle across the screen, instead of 2 triangles for the quad, but I think he forgets to mention something that I explain later (or maybe he just assumes we know it and can handle it ourselves ¯\_(ツ)_/¯).
